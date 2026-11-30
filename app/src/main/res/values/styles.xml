@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextNama">
+        <item name="android:textSize">@dimen/text_name</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="MrPotatoLayerImage">
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="MrPotatoCheckBox">
+        <item name="android:checked">true</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_checkbox</item>
+        <item name="android:paddingTop">@dimen/spacing_xs</item>
+        <item name="android:paddingBottom">@dimen/spacing_xs</item>
+    </style>
+</resources>

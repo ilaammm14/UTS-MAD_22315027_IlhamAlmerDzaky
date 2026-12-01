@@ -14,6 +14,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "MrPotato";
@@ -144,9 +145,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             if (!sedangUbahSemua) {
-                String status = isChecked
-                        ? getString(R.string.status_ditampilkan)
-                        : getString(R.string.status_disembunyikan);
+                String status = isChecked ? getString(R.string.status_ditampilkan) : getString(R.string.status_disembunyikan);
                 String pesan = namaBagian + " " + status;
                 tampilkanToast(pesan);
                 Log.d(TAG, "CheckBox berubah: " + pesan);
@@ -175,9 +174,7 @@ public class MainActivity extends AppCompatActivity {
 
         sedangUbahSemua = false;
 
-        String pesan = tampil
-                ? getString(R.string.toast_semua_tampil)
-                : getString(R.string.toast_semua_sembunyi);
+        String pesan = tampil ? getString(R.string.toast_semua_tampil) : getString(R.string.toast_semua_sembunyi);
         tampilkanToast(pesan);
         Log.d(TAG, "Aksi tombol bonus: " + pesan);
     }

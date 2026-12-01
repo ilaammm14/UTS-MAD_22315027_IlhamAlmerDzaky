@@ -1,7 +1,9 @@
 package com.ilham.mrpotato;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.Toast;
@@ -14,7 +16,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    // Deklarasi ImageView bagian tubuh yang dapat disembunyikan
+    private static final String TAG = "MrPotato";
+
     private ImageView imgArms;
     private ImageView imgEars;
     private ImageView imgEyes;
@@ -26,7 +29,6 @@ public class MainActivity extends AppCompatActivity {
     private ImageView imgNose;
     private ImageView imgShoes;
 
-    // Deklarasi CheckBox untuk setiap bagian tubuh
     private CheckBox cbArms;
     private CheckBox cbEars;
     private CheckBox cbEyes;
@@ -38,11 +40,17 @@ public class MainActivity extends AppCompatActivity {
     private CheckBox cbNose;
     private CheckBox cbShoes;
 
+    private Button btnTampilkanSemua;
+    private Button btnSembunyikanSemua;
+
     private Toast toastAktif;
+    private boolean sedangUbahSemua = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Log.d(TAG, "Lifecycle: onCreate dipanggil");
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
@@ -54,9 +62,39 @@ public class MainActivity extends AppCompatActivity {
 
         inisialisasiView();
         pasangListenerCheckBox();
+        pasangListenerTombolBonus();
     }
 
-    // Mengambil referensi seluruh ImageView dan CheckBox setelah setContentView
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(TAG, "Lifecycle: onStart dipanggil");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d(TAG, "Lifecycle: onResume dipanggil");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d(TAG, "Lifecycle: onPause dipanggil");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d(TAG, "Lifecycle: onStop dipanggil");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "Lifecycle: onDestroy dipanggil");
+    }
+
     private void inisialisasiView() {
         imgArms = findViewById(R.id.imgArms);
         imgEars = findViewById(R.id.imgEars);
@@ -79,9 +117,11 @@ public class MainActivity extends AppCompatActivity {
         cbMustache = findViewById(R.id.cbMustache);
         cbNose = findViewById(R.id.cbNose);
         cbShoes = findViewById(R.id.cbShoes);
+
+        btnTampilkanSemua = findViewById(R.id.btnTampilkanSemua);
+        btnSembunyikanSemua = findViewById(R.id.btnSembunyikanSemua);
     }
 
-    // Memasang listener pada seluruh CheckBox menggunakan satu method pembantu
     private void pasangListenerCheckBox() {
         aturBagianTubuh(cbArms, imgArms, getString(R.string.part_arms));
         aturBagianTubuh(cbEars, imgEars, getString(R.string.part_ears));
@@ -95,20 +135,53 @@ public class MainActivity extends AppCompatActivity {
         aturBagianTubuh(cbShoes, imgShoes, getString(R.string.part_shoes));
     }
 
-    // Menghubungkan satu CheckBox dengan ImageView pasangannya
     private void aturBagianTubuh(CheckBox checkBox, ImageView imageView, String namaBagian) {
         checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
                 imageView.setVisibility(View.VISIBLE);
-                tampilkanToast(namaBagian + " " + getString(R.string.status_ditampilkan));
             } else {
                 imageView.setVisibility(View.INVISIBLE);
-                tampilkanToast(namaBagian + " " + getString(R.string.status_disembunyikan));
+            }
+
+            if (!sedangUbahSemua) {
+                String status = isChecked
+                        ? getString(R.string.status_ditampilkan)
+                        : getString(R.string.status_disembunyikan);
+                String pesan = namaBagian + " " + status;
+                tampilkanToast(pesan);
+                Log.d(TAG, "CheckBox berubah: " + pesan);
             }
         });
     }
 
-    // Menampilkan Toast singkat dan membatalkan Toast sebelumnya agar tidak menumpuk
+    private void pasangListenerTombolBonus() {
+        btnTampilkanSemua.setOnClickListener(v -> aturSemuaBagian(true));
+        btnSembunyikanSemua.setOnClickListener(v -> aturSemuaBagian(false));
+    }
+
+    private void aturSemuaBagian(boolean tampil) {
+        sedangUbahSemua = true;
+
+        cbArms.setChecked(tampil);
+        cbEars.setChecked(tampil);
+        cbEyes.setChecked(tampil);
+        cbEyebrows.setChecked(tampil);
+        cbGlasses.setChecked(tampil);
+        cbHat.setChecked(tampil);
+        cbMouth.setChecked(tampil);
+        cbMustache.setChecked(tampil);
+        cbNose.setChecked(tampil);
+        cbShoes.setChecked(tampil);
+
+        sedangUbahSemua = false;
+
+        String pesan = tampil
+                ? getString(R.string.toast_semua_tampil)
+                : getString(R.string.toast_semua_sembunyi);
+        tampilkanToast(pesan);
+        Log.d(TAG, "Aksi tombol bonus: " + pesan);
+    }
+
     private void tampilkanToast(String pesan) {
         if (toastAktif != null) {
             toastAktif.cancel();
